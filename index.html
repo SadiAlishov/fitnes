@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Fatimə Fitness — Şəxsi fitness, qidalanma, gündəlik aktivlik, su, yuxu və sağlam vərdişlərin izlənməsi platforması.">
+  <meta name="theme-color" content="#050507">
+  <title>Fatimə Fitness — Şəxsi Fitness &amp; Sağlamlıq Platforması</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- LocalStorage Xəbərdarlıq Banneri -->
+  <div id="storageWarningBanner" class="storage-banner hidden" role="alert">
+    <span>Brauzerinizdə LocalStorage əlçatan deyil. Məlumatlar səhifə yeniləndikdə saxlanılmaya bilər.</span>
+    <button type="button" id="dismissStorageWarningBtn" class="btn-icon" aria-label="Xəbərdarlığı bağla">✕</button>
+  </div>
+
+  <!-- Toast Bildiriş Konteyneri -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== 1. ONBOARDING EKRANI ==================== -->
+  <section id="onboardingScreen" class="auth-screen hidden" aria-labelledby="onboardingTitle">
+    <div class="auth-backdrop"></div>
+    <div class="onboarding-card glass-card">
+      <div class="auth-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" class="logo-svg">
+            <defs>
+              <linearGradient id="brandGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="1"></stop>
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.55"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="40" height="40" rx="14" fill="url(#brandGrad1)" opacity="0.16"></rect>
+            <path d="M15 24h5l3-9 5 18 3-9h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 id="onboardingTitle" class="brand-title">Fatimə Fitness</h1>
+          <p class="brand-subtitle">Şəxsi fitness, qidalanma və sağlam həyat tərzi platformasına xoş gəlmisən</p>
+        </div>
+      </div>
+
+      <div class="onboarding-progress" aria-label="Quraşdırma mərhələsi">
+        <div class="step-pill active" data-step-indicator="1">1. Şəxsi Profil</div>
+        <div class="step-pill" data-step-indicator="2">2. Hədəflər</div>
+        <div class="step-pill" data-step-indicator="3">3. Giriş PIN</div>
+      </div>
+
+      <form id="onboardingForm" novalidate>
+        <!-- Addım 1 -->
+        <div class="onboarding-step active" data-step="1">
+          <p class="form-helper-note">Şəxsi məlumatlarını özün daxil et — hesablamalar yalnız sənin real göstəricilərinə əsaslanacaq.</p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="obName">Ad</label>
+              <input type="text" id="obName" name="name" value="Fatimə" required maxlength="40" autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="obAge">Yaş</label>
+              <input type="number" id="obAge" name="age" min="10" max="110" placeholder="Məs: 24" required>
+            </div>
+            <div class="form-group">
+              <label for="obHeight">Boy (cm)</label>
+              <input type="number" id="obHeight" name="height" min="100" max="240" step="0.5" placeholder="Məs: 165" required>
+            </div>
+            <div class="form-group">
+              <label for="obWeight">Cari çəki (kg)</label>
+              <input type="number" id="obWeight" name="weight" min="25" max="250" step="0.1" placeholder="Məs: 60" required>
+            </div>
+            <div class="form-group" id="obTargetWeightGroup">
+              <label for="obTargetWeight">Hədəf çəki (kg, istəyə bağlı)</label>
+              <input type="number" id="obTargetWeight" name="targetWeight" min="25" max="250" step="0.1" placeholder="İstəyə bağlı">
+            </div>
+            <div class="form-group">
+              <label for="obActivityLevel">Aktivlik səviyyəsi</label>
+              <select id="obActivityLevel" name="activityLevel" required>
+                <option value="sedentary">Az hərəkətli (oturaq)</option>
+                <option value="light">Yüngül aktiv (həftədə 1–3 gün)</option>
+                <option value="moderate" selected>Orta aktiv (həftədə 3–5 gün)</option>
+                <option value="active">Yüksək aktiv (həftədə 6–7 gün)</option>
+                <option value="very_active">Çox yüksək aktiv</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="obExperience">Məşq təcrübəsi</label>
+              <select id="obExperience" name="experience" required>
+                <option value="beginner">Başlanğıc</option>
+                <option value="intermediate">Orta səviyyə</option>
+                <option value="advanced">İrəli səviyyə</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="obDietPref">Qidalanma üstünlüyü</label>
+              <select id="obDietPref" name="dietPreference" required>
+                <option value="balanced">Balanslı qidalanma</option>
+                <option value="high_protein">Yüksək proteinli</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Veqan</option>
+                <option value="mediterranean">Aralıq dənizi</option>
+                <option value="custom">Fərdi</option>
+              </select>
+            </div>
+          </div>
+          <div id="obUnder18Notice" class="info-callout hidden" role="status">
+            <strong>18 yaşdan aşağı istifadəçilər üçün qeyd:</strong> Tətbiq arıqlama və kalori məhdudiyyəti hədəfləri təyin etmir; əsas diqqət sağlam vərdişlər, balanslı qidalanma və fiziki aktivliyin izlənməsinə yönəlir.
+          </div>
+          <div class="step-actions">
+            <button type="button" id="obNext1" class="btn btn-primary">Növbəti addım →</button>
+          </div>
+        </div>
+
+        <!-- Addım 2 -->
+        <div class="onboarding-step" data-step="2">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="obGoal">Məşq məqsədi</label>
+              <select id="obGoal" name="workoutGoal" required>
+                <option value="maintain">Formanı qorumaq və sağlamlıq</option>
+                <option value="fitness">Ümumi fiziki dözümlülük</option>
+                <option value="strength">Güc və əzələ inkişafı</option>
+                <option value="flexibility">Elastiklik və yüngüllük</option>
+                <option value="deficit" data-adult-only="true">Çəki azaltma (təxmini balans)</option>
+                <option value="surplus">Sağlam çəki artımı</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="obWaterGoal">Gündəlik su hədəfi (ml)</label>
+              <input type="number" id="obWaterGoal" name="waterGoal" min="500" max="6000" step="100" value="2000" required>
+            </div>
+            <div class="form-group">
+              <label for="obStepGoal">Gündəlik addım hədəfi</label>
+              <input type="number" id="obStepGoal" name="stepGoal" min="1000" max="50000" step="500" value="8000" required>
+            </div>
+            <div class="form-group">
+              <label for="obSleepGoal">Gündəlik yuxu hədəfi (saat)</label>
+              <input type="number" id="obSleepGoal" name="sleepGoal" min="4" max="14" step="0.5" value="8" required>
+            </div>
+          </div>
+          <div class="info-callout">
+            Kalori və makro hədəfləri daxil etdiyin məlumatlara əsasən <strong>təxmini</strong> hesablanır, tibbi diaqnoz və ya norma deyil və Tənzimləmələrdən istənilən vaxt dəyişdirilə bilər.
+          </div>
+          <div class="step-actions space-between">
+            <button type="button" id="obBack2" class="btn btn-secondary">← Geri</button>
+            <button type="button" id="obNext2" class="btn btn-primary">Növbəti addım →</button>
+          </div>
+        </div>
+
+        <!-- Addım 3 -->
+        <div class="onboarding-step" data-step="3">
+          <p class="form-helper-note">Şəxsi panelinə daxil olmaq üçün 4–6 rəqəmli PIN təyin et.</p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="obPin">Giriş PIN (4–6 rəqəm)</label>
+              <div class="input-with-action">
+                <input type="password" id="obPin" name="pin" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" placeholder="Məs: 1234" required autocomplete="new-password">
+                <button type="button" class="btn-icon toggle-pin-btn" data-target="obPin" aria-label="PIN-i göstər və ya gizlət">👁</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="obPinConfirm">PIN təkrarı</label>
+              <div class="input-with-action">
+                <input type="password" id="obPinConfirm" name="pinConfirm" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" placeholder="PIN-i təkrarla" required autocomplete="new-password">
+                <button type="button" class="btn-icon toggle-pin-btn" data-target="obPinConfirm" aria-label="PIN təkrarını göstər və ya gizlət">👁</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="obTheme">Başlanğıc tema</label>
+            <select id="obTheme" name="theme">
+              <option value="obsidian">Obsidian (Premium Qara)</option>
+              <option value="light">Light (Açıq)</option>
+              <option value="midnight">Midnight (Tünd Göy)</option>
+              <option value="emerald">Emerald (Yaşıl)</option>
+              <option value="lavender">Lavender (Bənövşəyi)</option>
+              <option value="rose">Rose (Zərif Çəhrayı)</option>
+            </select>
+          </div>
+          <p id="obError" class="form-error hidden" role="alert"></p>
+          <div class="step-actions space-between">
+            <button type="button" id="obBack3" class="btn btn-secondary">← Geri</button>
+            <button type="submit" id="obCompleteBtn" class="btn btn-primary">Profili Tamamla ✓</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 2. GİRİŞ (LOGIN) EKRANI ==================== -->
+  <section id="loginScreen" class="auth-screen hidden" aria-labelledby="loginTitle">
+    <div class="auth-backdrop"></div>
+    <div id="loginCard" class="login-card glass-card">
+      <div class="login-header">
+        <div class="brand-logo large" aria-hidden="true">
+          <svg viewBox="0 0 48 48" class="logo-svg">
+            <rect x="4" y="4" width="40" height="40" rx="14" fill="currentColor" opacity="0.14"></rect>
+            <path d="M15 24h5l3-9 5 18 3-9h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <h1 id="loginTitle" class="brand-title">Fatimə Fitness</h1>
+        <div class="profile-avatar-badge">
+          <span id="loginAvatarInitial" class="avatar-circle" aria-hidden="true">F</span>
+          <span id="loginUserName" class="avatar-name">Fatimə</span>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginPinInput">Giriş PIN kodu (4–6 rəqəm)</label>
+          <div class="input-with-action">
+            <input type="password" id="loginPinInput" inputmode="numeric" minlength="4" maxlength="6" placeholder="••••" autocomplete="current-password" required>
+            <button type="button" id="toggleLoginPinBtn" class="btn-icon toggle-pin-btn" data-target="loginPinInput" aria-label="PIN-i göstər və ya gizlət">👁</button>
+          </div>
+        </div>
+        <div id="loginErrorMsg" class="login-feedback error hidden" role="alert">Yanlış PIN daxil edildi. Yenidən cəhd et.</div>
+        <div id="loginSuccessMsg" class="login-feedback success hidden" role="status">✓ Giriş təsdiqləndi! Panel açılır...</div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Daxil ol</button>
+      </form>
+
+      <div class="login-footer">
+        <button type="button" id="loginThemeQuickBtn" class="btn btn-ghost btn-sm" aria-label="Temanı dəyiş">🎨 Tema dəyiş</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ƏSAS TƏTBİQ QABI (APP SHELL) ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Mobil Drawer Arxa Örtüyü -->
+    <div id="sidebarOverlay" class="sidebar-overlay hidden" aria-hidden="true"></div>
+
+    <!-- SIDEBAR NAVİQASİYA -->
+    <aside id="sidebar" class="sidebar" aria-label="Əsas naviqasiya">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo small" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="logo-svg">
+              <rect x="4" y="4" width="40" height="40" rx="14" fill="currentColor" opacity="0.16"></rect>
+              <path d="M15 24h5l3-9 5 18 3-9h5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="brand-text-wrap">
+            <span class="sidebar-title">Fatimə Fitness</span>
+            <span class="sidebar-subtitle">Wellness Studio</span>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="btn-icon mobile-only" aria-label="Menyunu bağla">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Bölmələr">
+        <button type="button" class="nav-item active" data-section="dashboard">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span class="nav-label">İcmal</span>
+        </button>
+        <button type="button" class="nav-item" data-section="nutrition">
+          <span class="nav-icon" aria-hidden="true">🥗</span>
+          <span class="nav-label">Qidalanma &amp; Makrolar</span>
+        </button>
+        <button type="button" class="nav-item" data-section="water">
+          <span class="nav-icon" aria-hidden="true">💧</span>
+          <span class="nav-label">Su İzləmə</span>
+        </button>
+        <button type="button" class="nav-item" data-section="activity">
+          <span class="nav-icon" aria-hidden="true">👟</span>
+          <span class="nav-label">Gündəlik Aktivlik</span>
+        </button>
+        <button type="button" class="nav-item" data-section="workouts">
+          <span class="nav-icon" aria-hidden="true">🏋️</span>
+          <span class="nav-label">Məşqlər &amp; Taymer</span>
+        </button>
+        <button type="button" class="nav-item" data-section="body">
+          <span class="nav-icon" aria-hidden="true">⚖️</span>
+          <span class="nav-label">Çəki &amp; Bədən</span>
+        </button>
+        <button type="button" class="nav-item" data-section="habits">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span class="nav-label">Vərdişlər</span>
+        </button>
+        <button type="button" class="nav-item" data-section="sleep">
+          <span class="nav-icon" aria-hidden="true">🌙</span>
+          <span class="nav-label">Yuxu İzləmə</span>
+        </button>
+        <button type="button" class="nav-item" data-section="planner">
+          <span class="nav-icon" aria-hidden="true">📅</span>
+          <span class="nav-label">Təqvim &amp; Planlama</span>
+        </button>
+        <button type="button" class="nav-item" data-section="analytics">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span class="nav-label">Analitika &amp; Qrafiklər</span>
+        </button>
+        <button type="button" class="nav-item" data-section="themes">
+          <span class="nav-icon" aria-hidden="true">🎨</span>
+          <span class="nav-label">Theme Studio</span>
+        </button>
+        <button type="button" class="nav-item" data-section="settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span class="nav-label">Tənzimləmələr</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-chip">
+          <span id="sidebarAvatar" class="avatar-circle small">F</span>
+          <div class="sidebar-user-meta">
+            <strong id="sidebarUserName">Fatimə</strong>
+            <span id="sidebarUserGoalLabel">Sağlam həyat</span>
+          </div>
+        </div>
+        <button type="button" id="sidebarLogoutBtn" class="btn btn-ghost btn-sm btn-block">Çıxış et</button>
+      </div>
+    </aside>
+
+    <!-- ƏSAS MƏZMUN SAHƏSİ -->
+    <div class="main-wrapper">
+      <!-- HEADER -->
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" id="openSidebarBtn" class="btn-icon mobile-only" aria-label="Menyunu aç" aria-controls="sidebar">☰</button>
+          <div class="header-greeting-wrap">
+            <h2 id="headerGreeting" class="header-greeting">Salam, Fatimə</h2>
+            <p id="headerDateDisplay" class="header-date"></p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="date-switcher" aria-label="Aktiv günün seçimi">
+            <button type="button" id="prevDayBtn" class="btn-icon" aria-label="Əvvəlki gün">‹</button>
+            <input type="date" id="activeDateInput" class="date-input" aria-label="Aktiv tarix">
+            <button type="button" id="nextDayBtn" class="btn-icon" aria-label="Növbəti gün">›</button>
+            <button type="button" id="todayBtn" class="btn btn-ghost btn-xs">Bu gün</button>
+          </div>
+
+          <button type="button" id="quickThemeBtn" class="btn-icon" aria-label="Temanı sürətli dəyiş" title="Temanı dəyiş">🎨</button>
+
+          <button type="button" id="notificationsBtn" class="btn-icon notif-btn" aria-label="Bildirişlər">
+            <span aria-hidden="true">🔔</span>
+            <span id="notifBadge" class="notif-badge hidden">0</span>
+          </button>
+
+          <button type="button" id="headerProfileBtn" class="profile-pill-btn" aria-label="Profil və Tənzimləmələr">
+            <span id="headerAvatar" class="avatar-circle small">F</span>
+            <span id="headerUserName" class="desktop-only">Fatimə</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- BÖLMƏLƏR KONTEYNERİ -->
+      <main id="mainContent" class="main-content">
+
+        <!-- ==================== BÖLMƏ 1: DASHBOARD (İCMAL) ==================== -->
+        <section id="section-dashboard" class="app-section active" aria-labelledby="dashHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="dashHeading" class="section-title">Gündəlik İcmal</h1>
+              <p id="dashSubtitle" class="section-subtitle">Seçilmiş gün üzrə bütün göstəricilərin vahid paneli</p>
+            </div>
+            <div class="quick-actions-row">
+              <button type="button" class="btn btn-primary btn-sm" data-quick-action="add-food">+ Qida</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-action="add-water">+250 ml Su</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-action="add-workout">+ Məşq</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-quick-action="add-activity">+ Aktivlik</button>
+            </div>
+          </div>
+
+          <div id="dashUnder18Banner" class="info-callout hidden" role="status">
+            18 yaşdan aşağı profil rejimi aktivdir: arıqlama və kalori məhdudiyyəti hədəfi tətbiq edilmir. Balanslı qidalanma, aktivlik və sağlam vərdişlər izlənilir.
+          </div>
+
+          <!-- Hero Grid: Böyük Dairəvi Kalori Göstəricisi + Makrolar -->
+          <div class="dashboard-hero-grid">
+            <article class="card calorie-ring-card stagger-item">
+              <div class="card-header">
+                <h3>Günlük Kalori Balansı</h3>
+                <span id="dashCalorieModeTag" class="badge">Təxmini hədəf</span>
+              </div>
+              <div class="calorie-ring-layout">
+                <div class="ring-visual-wrap">
+                  <svg class="progress-ring" viewBox="0 0 180 180" aria-hidden="true">
+                    <circle class="ring-track" cx="90" cy="90" r="74"></circle>
+                    <circle id="dashCalorieRingFill" class="ring-fill" cx="90" cy="90" r="74"></circle>
+                  </svg>
+                  <div class="ring-center-text">
+                    <span id="dashCalEaten" class="ring-main-value">0</span>
+                    <span class="ring-main-unit">kcal qəbul</span>
+                  </div>
+                </div>
+                <div class="calorie-summary-metrics">
+                  <div class="mini-metric">
+                    <span class="mini-label">Günlük hədəf</span>
+                    <strong id="dashCalGoal">0 kcal</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">Qalan kalori</span>
+                    <strong id="dashCalRemaining">0 kcal</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">Sərf edilən (təxmini)</span>
+                    <strong id="dashCalBurned">0 kcal</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card macros-overview-card stagger-item">
+              <div class="card-header">
+                <h3>Makro Elementlər</h3>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav-target="nutrition">Ətraflı →</button>
+              </div>
+              <div class="macro-bars-stack">
+                <div class="macro-row">
+                  <div class="macro-row-head">
+                    <span class="macro-name"><span class="dot dot-protein"></span>Protein</span>
+                    <span id="dashProteinText" class="macro-val">0 / 0 g</span>
+                  </div>
+                  <div class="progress-bar"><div id="dashProteinBar" class="progress-fill fill-protein"></div></div>
+                </div>
+                <div class="macro-row">
+                  <div class="macro-row-head">
+                    <span class="macro-name"><span class="dot dot-carbs"></span>Karbohidrat</span>
+                    <span id="dashCarbsText" class="macro-val">0 / 0 g</span>
+                  </div>
+                  <div class="progress-bar"><div id="dashCarbsBar" class="progress-fill fill-carbs"></div></div>
+                </div>
+                <div class="macro-row">
+                  <div class="macro-row-head">
+                    <span class="macro-name"><span class="dot dot-fat"></span>Yağ</span>
+                    <span id="dashFatText" class="macro-val">0 / 0 g</span>
+                  </div>
+                  <div class="progress-bar"><div id="dashFatBar" class="progress-fill fill-fat"></div></div>
+                </div>
+              </div>
+              <p class="card-footnote">Hədəflər təxmini orientirdir, tibbi norma deyil.</p>
+            </article>
+          </div>
+
+          <!-- Əsas Statistik Kartlar -->
+          <div class="stats-grid">
+            <article class="card stat-card stagger-item" data-nav-target="water">
+              <div class="stat-top">
+                <span class="stat-icon icon-water" aria-hidden="true">💧</span>
+                <span id="dashWaterPct" class="stat-pill">0%</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Su qəbulu</span>
+                <strong id="dashWaterValue" class="stat-value">0 ml</strong>
+                <span id="dashWaterGoal" class="stat-sub">Hədəf: 0 ml</span>
+              </div>
+              <div class="progress-bar sm"><div id="dashWaterBar" class="progress-fill fill-water"></div></div>
+            </article>
+
+            <article class="card stat-card stagger-item" data-nav-target="activity">
+              <div class="stat-top">
+                <span class="stat-icon icon-steps" aria-hidden="true">👟</span>
+                <span id="dashStepsPct" class="stat-pill">0%</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Addım sayı</span>
+                <strong id="dashStepsValue" class="stat-value">0</strong>
+                <span id="dashStepsGoal" class="stat-sub">Hədəf: 0 addım</span>
+              </div>
+              <div class="progress-bar sm"><div id="dashStepsBar" class="progress-fill fill-steps"></div></div>
+            </article>
+
+            <article class="card stat-card stagger-item" data-nav-target="activity">
+              <div class="stat-top">
+                <span class="stat-icon icon-activity" aria-hidden="true">⚡</span>
+                <span class="stat-pill">Aktivlik</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Aktivlik müddəti</span>
+                <strong id="dashActivityMins" class="stat-value">0 dəq</strong>
+                <span id="dashActivityDist" class="stat-sub">0.0 km məsafə</span>
+              </div>
+            </article>
+
+            <article class="card stat-card stagger-item" data-nav-target="workouts">
+              <div class="stat-top">
+                <span class="stat-icon icon-workout" aria-hidden="true">🏋️</span>
+                <span id="dashWorkoutCount" class="stat-pill">0 məşq</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Məşq müddəti</span>
+                <strong id="dashWorkoutMins" class="stat-value">0 dəq</strong>
+                <span id="dashWorkoutCals" class="stat-sub">0 kcal təxmini</span>
+              </div>
+            </article>
+
+            <article class="card stat-card stagger-item" data-nav-target="sleep">
+              <div class="stat-top">
+                <span class="stat-icon icon-sleep" aria-hidden="true">🌙</span>
+                <span id="dashSleepQuality" class="stat-pill">—</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Yuxu müddəti</span>
+                <strong id="dashSleepValue" class="stat-value">Qeyd yoxdur</strong>
+                <span id="dashSleepGoal" class="stat-sub">Hədəf: 8 saat</span>
+              </div>
+            </article>
+
+            <article class="card stat-card stagger-item" data-nav-target="habits">
+              <div class="stat-top">
+                <span class="stat-icon icon-habits" aria-hidden="true">✦</span>
+                <span id="dashHabitsPct" class="stat-pill">0%</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Gündəlik vərdişlər</span>
+                <strong id="dashHabitsCount" class="stat-value">0 / 0</strong>
+                <span class="stat-sub">Tamamlanan vərdiş</span>
+              </div>
+              <div class="progress-bar sm"><div id="dashHabitsBar" class="progress-fill fill-habits"></div></div>
+            </article>
+          </div>
+
+          <!-- Qayda Əsaslı Smart Analitik Xülasələr + Günlük Yemək Xülasəsi -->
+          <div class="dashboard-bottom-grid">
+            <article class="card stagger-item">
+              <div class="card-header">
+                <div>
+                  <h3>Qayda Əsaslı Analitik Xülasələr</h3>
+                  <p class="card-subtitle">Yalnız real qeydlərin əsasında avtomatik hesablanır</p>
+                </div>
+                <span class="badge">Avto-analiz</span>
+              </div>
+              <div id="smartInsightsList" class="insights-list"></div>
+            </article>
+
+            <article class="card stagger-item">
+              <div class="card-header">
+                <h3>Günün Qısa Qrafiki (Son 7 gün Kalori)</h3>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav-target="analytics">Bütün qrafiklər →</button>
+              </div>
+              <div class="chart-canvas-wrap compact">
+                <canvas id="dashQuickChart" aria-label="Son 7 gün kalori qrafiki"></canvas>
+                <div id="dashQuickChartEmpty" class="chart-empty hidden">
+                  <p>Hələ kalori qeydi yoxdur.</p>
+                  <button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 2: QİDALANMA & MAKROLAR ==================== -->
+        <section id="section-nutrition" class="app-section" aria-labelledby="nutritionHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="nutritionHeading" class="section-title">Qidalanma &amp; Makro İzləmə</h1>
+              <p class="section-subtitle">Günlük yeməklər, kalori balansı, makro hədəfləri və şəxsi qida kitabxanası</p>
+            </div>
+            <div class="quick-actions-row">
+              <button type="button" id="openAddFoodModalBtn" class="btn btn-primary btn-sm">+ Qida əlavə et</button>
+              <button type="button" id="openLibraryModalBtn" class="btn btn-secondary btn-sm">📚 Qida kitabxanası</button>
+              <button type="button" id="openMacroGoalsBtn" class="btn btn-ghost btn-sm">🎯 Hədəflər</button>
+            </div>
+          </div>
+
+          <!-- Kalori Xülasə Kartları -->
+          <div class="nutrition-summary-grid">
+            <article class="card mini-kpi">
+              <span class="mini-label">Günlük hədəf</span>
+              <strong id="nutCalGoal">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Qəbul edilən</span>
+              <strong id="nutCalEaten">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Qalan kalori</span>
+              <strong id="nutCalRemaining">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Səhər yeməyi</span>
+              <strong id="nutBreakfastCal">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Nahar</span>
+              <strong id="nutLunchCal">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Axşam yeməyi</span>
+              <strong id="nutDinnerCal">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Ara yeməklər</span>
+              <strong id="nutSnackCal">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Aktivlik sərfiyyatı</span>
+              <strong id="nutBurnedCal">0 kcal</strong>
+            </article>
+          </div>
+
+          <!-- Makro Elementlər Paneli -->
+          <div class="macro-cards-grid">
+            <article class="card macro-detail-card">
+              <div class="card-header">
+                <h3><span class="dot dot-protein"></span>Protein</h3>
+                <span id="macroProteinPct" class="badge">0%</span>
+              </div>
+              <div class="macro-numbers">
+                <div><span class="mini-label">Qəbul</span><strong id="macroProteinEaten">0 g</strong></div>
+                <div><span class="mini-label">Hədəf</span><strong id="macroProteinGoal">0 g</strong></div>
+                <div><span class="mini-label">Qalan</span><strong id="macroProteinRem">0 g</strong></div>
+              </div>
+              <div class="progress-bar"><div id="macroProteinBar" class="progress-fill fill-protein"></div></div>
+            </article>
+
+            <article class="card macro-detail-card">
+              <div class="card-header">
+                <h3><span class="dot dot-carbs"></span>Karbohidrat</h3>
+                <span id="macroCarbsPct" class="badge">0%</span>
+              </div>
+              <div class="macro-numbers">
+                <div><span class="mini-label">Qəbul</span><strong id="macroCarbsEaten">0 g</strong></div>
+                <div><span class="mini-label">Hədəf</span><strong id="macroCarbsGoal">0 g</strong></div>
+                <div><span class="mini-label">Qalan</span><strong id="macroCarbsRem">0 g</strong></div>
+              </div>
+              <div class="progress-bar"><div id="macroCarbsBar" class="progress-fill fill-carbs"></div></div>
+            </article>
+
+            <article class="card macro-detail-card">
+              <div class="card-header">
+                <h3><span class="dot dot-fat"></span>Yağ</h3>
+                <span id="macroFatPct" class="badge">0%</span>
+              </div>
+              <div class="macro-numbers">
+                <div><span class="mini-label">Qəbul</span><strong id="macroFatEaten">0 g</strong></div>
+                <div><span class="mini-label">Hədəf</span><strong id="macroFatGoal">0 g</strong></div>
+                <div><span class="mini-label">Qalan</span><strong id="macroFatRem">0 g</strong></div>
+              </div>
+              <div class="progress-bar"><div id="macroFatBar" class="progress-fill fill-fat"></div></div>
+            </article>
+          </div>
+          <p class="section-disclaimer">Qeyd: Kalori və makro hədəfləri təxmini hesablamadır və tibbi norma və ya müalicə tövsiyəsi deyil.</p>
+
+          <!-- Makro Günlük & Həftəlik Qrafiki -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Makro Elementlər Qrafiki</h3>
+              <div class="segmented-control" role="tablist">
+                <button type="button" class="seg-btn active" data-macro-chart-mode="daily">Bu gün</button>
+                <button type="button" class="seg-btn" data-macro-chart-mode="weekly">Son 7 gün</button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap compact">
+              <canvas id="nutritionMacroChart" aria-label="Makro elementlər qrafiki"></canvas>
+              <div id="nutritionMacroChartEmpty" class="chart-empty hidden">
+                <p>Bu dövr üçün qidalanma qeydi yoxdur.</p>
+                <button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Qida Axtarışı, Filtrlər və Sevimlilər -->
+          <article class="card">
+            <div class="card-header wrap">
+              <h3>Günlük Qida Qeydləri</h3>
+              <div class="filter-bar">
+                <input type="search" id="foodSearchInput" class="input-sm" placeholder="Qida axtar..." aria-label="Qida axtar">
+                <select id="foodMealFilter" class="input-sm" aria-label="Yemək kateqoriyası filtri">
+                  <option value="all">Bütün yeməklər</option>
+                  <option value="breakfast">Səhər yeməyi</option>
+                  <option value="lunch">Nahar</option>
+                  <option value="dinner">Axşam yeməyi</option>
+                  <option value="snack">Ara yeməklər</option>
+                </select>
+                <button type="button" id="foodFavFilterBtn" class="btn btn-ghost btn-sm" aria-pressed="false">★ Sevimlilər</button>
+              </div>
+            </div>
+
+            <div id="favoritesQuickBar" class="favorites-bar hidden"></div>
+
+            <div id="foodEntriesContainer" class="meal-groups-container"></div>
+          </article>
+        </section>
+
+        <!-- ==================== BÖLMƏ 3: SU İZLƏMƏ ==================== -->
+        <section id="section-water" class="app-section" aria-labelledby="waterHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="waterHeading" class="section-title">Su İzləmə Sistemi</h1>
+              <p class="section-subtitle">Gündəlik su qəbulunu izlə və balanslı hidrasiya vərdişi qur</p>
+            </div>
+            <button type="button" id="editWaterGoalBtn" class="btn btn-secondary btn-sm">🎯 Su hədəfini dəyiş</button>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card water-hero-card">
+              <div class="water-vessel-container">
+                <div class="water-vessel" aria-hidden="true">
+                  <div id="waterWaveFill" class="water-fill">
+                    <div class="water-wave wave-1"></div>
+                    <div class="water-wave wave-2"></div>
+                  </div>
+                  <div class="water-vessel-overlay">
+                    <strong id="waterPctDisplay">0%</strong>
+                    <span id="waterLitersDisplay">0.00 L</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="water-kpi-row">
+                <div class="mini-metric">
+                  <span class="mini-label">Qəbul edilən</span>
+                  <strong id="waterEatenVal">0 ml</strong>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-label">Günlük hədəf</span>
+                  <strong id="waterGoalVal">2000 ml</strong>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-label">Qalan su</span>
+                  <strong id="waterRemainingVal">2000 ml</strong>
+                </div>
+              </div>
+
+              <div class="water-quick-btns">
+                <button type="button" class="btn btn-primary" data-water-add="100">+100 ml</button>
+                <button type="button" class="btn btn-primary" data-water-add="200">+200 ml</button>
+                <button type="button" class="btn btn-primary" data-water-add="250">+250 ml</button>
+                <button type="button" class="btn btn-primary" data-water-add="500">+500 ml</button>
+              </div>
+
+              <form id="customWaterForm" class="inline-form">
+                <input type="number" id="customWaterInput" min="10" max="5000" step="10" placeholder="Xüsusi miqdar (ml)" required aria-label="Xüsusi su miqdarı ml">
+                <button type="submit" class="btn btn-secondary">Əlavə et</button>
+              </form>
+            </article>
+
+            <div class="stack-col">
+              <article class="card">
+                <div class="card-header">
+                  <h3>Son 7 Gün Su Qəbulu</h3>
+                </div>
+                <div class="chart-canvas-wrap compact">
+                  <canvas id="waterHistoryChart" aria-label="Son 7 gün su qəbulu qrafiki"></canvas>
+                  <div id="waterHistoryChartEmpty" class="chart-empty hidden">
+                    <p>Hələ su qeydi yoxdur.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <h3>Günün Su Tarixçəsi</h3>
+                  <span id="waterLogCount" class="badge">0 qeyd</span>
+                </div>
+                <div id="waterLogsList" class="entries-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 4: GÜNDƏLİK AKTİVLİK ==================== -->
+        <section id="section-activity" class="app-section" aria-labelledby="activityHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="activityHeading" class="section-title">Gündəlik Aktivlik</h1>
+              <p class="section-subtitle">Addımlar, gəzinti məsafəsi və fiziki hərəkət qeydləri (əl ilə daxil edilir)</p>
+            </div>
+            <div class="quick-actions-row">
+              <button type="button" id="openAddActivityModalBtn" class="btn btn-primary btn-sm">+ Aktivlik əlavə et</button>
+              <button type="button" id="editStepGoalBtn" class="btn btn-secondary btn-sm">🎯 Addım hədəfi</button>
+            </div>
+          </div>
+
+          <div class="stats-grid compact-grid">
+            <article class="card mini-kpi">
+              <span class="mini-label">Addım sayı</span>
+              <strong id="actStepsTotal">0</strong>
+              <span id="actStepsGoalText" class="stat-sub">Hədəf: 8000</span>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Gəzinti məsafəsi</span>
+              <strong id="actDistanceTotal">0.0 km</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Aktivlik müddəti</span>
+              <strong id="actDurationTotal">0 dəq</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Təxmini kalori</span>
+              <strong id="actCaloriesTotal">0 kcal</strong>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card">
+              <div class="card-header">
+                <h3>Sürətli Addım Qeydi</h3>
+                <span id="actStepsPctBadge" class="badge">0%</span>
+              </div>
+              <div class="progress-bar lg"><div id="actStepsProgressBar" class="progress-fill fill-steps"></div></div>
+              <form id="quickStepsForm" class="inline-form mt-md">
+                <input type="number" id="quickStepsInput" min="1" max="100000" placeholder="Əlavə addım sayı (məs: 2500)" required aria-label="Addım sayı">
+                <button type="submit" class="btn btn-primary">+ Addım əlavə et</button>
+              </form>
+              <div class="preset-chips mt-sm">
+                <button type="button" class="chip-btn" data-quick-steps="1000">+1,000</button>
+                <button type="button" class="chip-btn" data-quick-steps="2500">+2,500</button>
+                <button type="button" class="chip-btn" data-quick-steps="5000">+5,000</button>
+              </div>
+              <p class="card-footnote mt-sm">Qeyd: Bu veb tətbiq smart saat və ya telefon sensorlarına avtomatik qoşulmur; göstəricilər istifadəçi tərəfindən daxil edilir.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Günün Aktivlik Qeydləri</h3>
+                <span id="actLogsCount" class="badge">0 qeyd</span>
+              </div>
+              <div id="activityLogsList" class="entries-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 5: MƏŞQLƏR & TAYMER ==================== -->
+        <section id="section-workouts" class="app-section" aria-labelledby="workoutsHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="workoutsHeading" class="section-title">Məşqlər &amp; Taymer</h1>
+              <p class="section-subtitle">Məşq qeydləri, həftəlik statistika, məşq planı, Stopwatch və Timer</p>
+            </div>
+            <div class="quick-actions-row">
+              <button type="button" id="openAddWorkoutModalBtn" class="btn btn-primary btn-sm">+ Məşq əlavə et</button>
+              <button type="button" id="openAddPlanModalBtn" class="btn btn-secondary btn-sm">+ Məşq planı</button>
+            </div>
+          </div>
+
+          <div class="stats-grid compact-grid">
+            <article class="card mini-kpi">
+              <span class="mini-label">Bu həftə məşq</span>
+              <strong id="wkWeeklyCount">0</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Günün müddəti</span>
+              <strong id="wkDayMins">0 dəq</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Təxmini kalori</span>
+              <strong id="wkDayCals">0 kcal</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Ən çox edilən</span>
+              <strong id="wkTopCategory">—</strong>
+            </article>
+          </div>
+
+          <!-- Stopwatch & Timer -->
+          <div class="two-col-grid">
+            <article class="card timer-card">
+              <div class="card-header">
+                <h3>⏱ Stopwatch (Saniyəölçən)</h3>
+                <span id="stopwatchStateBadge" class="badge">Hazır</span>
+              </div>
+              <div id="stopwatchDisplay" class="timer-display" aria-live="off">00:00:00</div>
+              <div class="timer-controls">
+                <button type="button" id="swStartBtn" class="btn btn-primary btn-sm">Başlat</button>
+                <button type="button" id="swPauseBtn" class="btn btn-secondary btn-sm" disabled>Dayandır</button>
+                <button type="button" id="swResumeBtn" class="btn btn-secondary btn-sm hidden">Davam et</button>
+                <button type="button" id="swResetBtn" class="btn btn-ghost btn-sm">Sıfırla</button>
+              </div>
+            </article>
+
+            <article class="card timer-card">
+              <div class="card-header">
+                <h3>⏲ Timer (Geri sayım)</h3>
+                <span id="timerStateBadge" class="badge">Hazır</span>
+              </div>
+              <div id="timerDisplay" class="timer-display" aria-live="off">01:00</div>
+              <div class="timer-inputs-row">
+                <label class="sr-only" for="timerMinutesInput">Dəqiqə</label>
+                <input type="number" id="timerMinutesInput" class="input-sm" min="0" max="180" value="1" aria-label="Taymer dəqiqə">
+                <span>dəq</span>
+                <label class="sr-only" for="timerSecondsInput">Saniyə</label>
+                <input type="number" id="timerSecondsInput" class="input-sm" min="0" max="59" value="0" aria-label="Taymer saniyə">
+                <span>san</span>
+              </div>
+              <div class="preset-chips">
+                <button type="button" class="chip-btn" data-timer-preset="30">30s</button>
+                <button type="button" class="chip-btn" data-timer-preset="60">1 dəq</button>
+                <button type="button" class="chip-btn" data-timer-preset="180">3 dəq</button>
+                <button type="button" class="chip-btn" data-timer-preset="300">5 dəq</button>
+              </div>
+              <div class="timer-controls mt-sm">
+                <button type="button" id="tmStartBtn" class="btn btn-primary btn-sm">Başlat</button>
+                <button type="button" id="tmPauseBtn" class="btn btn-secondary btn-sm" disabled>Pause</button>
+                <button type="button" id="tmResumeBtn" class="btn btn-secondary btn-sm hidden">Davam et</button>
+                <button type="button" id="tmResetBtn" class="btn btn-ghost btn-sm">Sıfırla</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card">
+              <div class="card-header wrap">
+                <h3>Məşq Tarixçəsi</h3>
+                <select id="workoutCatFilter" class="input-sm" aria-label="Məşq kateqoriya filtri">
+                  <option value="all">Bütün kateqoriyalar</option>
+                  <option value="Strength Training">Strength Training</option>
+                  <option value="Cardio">Cardio</option>
+                  <option value="Full Body">Full Body</option>
+                  <option value="Upper Body">Upper Body</option>
+                  <option value="Lower Body">Lower Body</option>
+                  <option value="Abs">Abs</option>
+                  <option value="Yoga">Yoga</option>
+                  <option value="Pilates">Pilates</option>
+                  <option value="Stretching">Stretching</option>
+                  <option value="Home Workout">Home Workout</option>
+                </select>
+              </div>
+              <div id="workoutsList" class="entries-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Məşq Planı</h3>
+                <span id="workoutPlansCount" class="badge">0 plan</span>
+              </div>
+              <div id="workoutPlansList" class="entries-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 6: ÇƏKİ & BƏDƏN ==================== -->
+        <section id="section-body" class="app-section" aria-labelledby="bodyHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="bodyHeading" class="section-title">Çəki &amp; Bədən Göstəriciləri</h1>
+              <p class="section-subtitle">Fərdi fiziki inkişafın və ölçmə tarixçəsinin izlənməsi</p>
+            </div>
+            <button type="button" id="openAddBodyModalBtn" class="btn btn-primary btn-sm">+ Yeni ölçmə</button>
+          </div>
+
+          <div class="stats-grid compact-grid">
+            <article class="card mini-kpi">
+              <span class="mini-label">Cari çəki</span>
+              <strong id="bodyCurrentWeight">—</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Əvvəlki çəki</span>
+              <strong id="bodyPrevWeight">—</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Çəki dəyişikliyi</span>
+              <strong id="bodyWeightDiff">—</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Boy / Hədəf</span>
+              <strong id="bodyHeightTarget">—</strong>
+            </article>
+            <article class="card mini-kpi" id="bodyBmiCard">
+              <span class="mini-label">BMI (məlumatlandırıcı)</span>
+              <strong id="bodyBmiVal">—</strong>
+              <span id="bodyBmiNote" class="stat-sub">Diaqnostik göstərici deyil</span>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header wrap">
+              <h3>Çəki Tarixçəsi Qrafiki</h3>
+              <div class="segmented-control" role="tablist">
+                <button type="button" class="seg-btn active" data-weight-range="7d">Həftəlik</button>
+                <button type="button" class="seg-btn" data-weight-range="30d">Aylıq</button>
+                <button type="button" class="seg-btn" data-weight-range="3m">3 ay</button>
+                <button type="button" class="seg-btn" data-weight-range="6m">6 ay</button>
+                <button type="button" class="seg-btn" data-weight-range="12m">İllik</button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="bodyWeightChart" aria-label="Çəki dəyişimi qrafiki"></canvas>
+              <div id="bodyWeightChartEmpty" class="chart-empty hidden">
+                <p>Seçilmiş dövrdə çəki ölçməsi yoxdur.</p>
+                <button type="button" class="btn btn-secondary btn-xs" id="emptyAddBodyBtn">Ölçmə əlavə et</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Bədən Ölçmələri Tarixçəsi</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tarix</th>
+                    <th>Çəki (kg)</th>
+                    <th>Bel (cm)</th>
+                    <th>Qarın (cm)</th>
+                    <th>Bud (cm)</th>
+                    <th>Qol (cm)</th>
+                    <th>Əməliyyat</th>
+                  </tr>
+                </thead>
+                <tbody id="bodyHistoryTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== BÖLMƏ 7: VƏRDİŞLƏR (HABITS) ==================== -->
+        <section id="section-habits" class="app-section" aria-labelledby="habitsHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="habitsHeading" class="section-title">Gündəlik Vərdişlər</h1>
+              <p class="section-subtitle">Sağlam rutinlər yarat və gündəlik ardıcıllığını izlə</p>
+            </div>
+            <button type="button" id="openAddHabitModalBtn" class="btn btn-primary btn-sm">+ Yeni vərdiş</button>
+          </div>
+
+          <div class="stats-grid compact-grid">
+            <article class="card mini-kpi">
+              <span class="mini-label">Gündəlik tamamlanma</span>
+              <strong id="habitDailyPct">0%</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Həftəlik orta</span>
+              <strong id="habitWeeklyPct">0%</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Aktiv vərdişlər</span>
+              <strong id="habitTotalCount">0</strong>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card">
+              <div class="card-header">
+                <h3>Seçilmiş Günün Vərdişləri</h3>
+                <span id="habitDayLabel" class="badge"></span>
+              </div>
+              <div id="habitsChecklist" class="habits-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Vərdiş Təqvimi</h3>
+                <div class="calendar-nav-mini">
+                  <button type="button" id="habitCalPrevBtn" class="btn-icon" aria-label="Əvvəlki ay">‹</button>
+                  <span id="habitCalMonthLabel" class="month-label"></span>
+                  <button type="button" id="habitCalNextBtn" class="btn-icon" aria-label="Növbəti ay">›</button>
+                </div>
+              </div>
+              <div class="calendar-weekdays">
+                <span>B.e</span><span>Ç.a</span><span>Ç</span><span>C.a</span><span>C</span><span>Ş</span><span>B</span>
+              </div>
+              <div id="habitCalendarGrid" class="calendar-grid compact-cal"></div>
+              <div class="calendar-legend">
+                <span><i class="legend-box lvl-0"></i>0%</span>
+                <span><i class="legend-box lvl-1"></i>1–49%</span>
+                <span><i class="legend-box lvl-2"></i>50–99%</span>
+                <span><i class="legend-box lvl-3"></i>100%</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 8: YUXU İZLƏMƏ ==================== -->
+        <section id="section-sleep" class="app-section" aria-labelledby="sleepHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="sleepHeading" class="section-title">Yuxu İzləmə Sistemi</h1>
+              <p class="section-subtitle">Yuxu müddəti, keyfiyyəti və həftəlik bərpa dinamikası</p>
+            </div>
+            <button type="button" id="openAddSleepModalBtn" class="btn btn-primary btn-sm">+ Yuxu qeydi</button>
+          </div>
+
+          <div class="stats-grid compact-grid">
+            <article class="card mini-kpi">
+              <span class="mini-label">Seçilmiş gün</span>
+              <strong id="sleepDayDuration">—</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">7 günlük orta</span>
+              <strong id="sleepWeekAvg">—</strong>
+            </article>
+            <article class="card mini-kpi">
+              <span class="mini-label">Yuxu hədəfi</span>
+              <strong id="sleepGoalDisplay">8.0 saat</strong>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header wrap">
+              <h3>Yuxu Müddəti Qrafiki</h3>
+              <div class="segmented-control">
+                <button type="button" class="seg-btn active" data-sleep-range="7d">Həftəlik</button>
+                <button type="button" class="seg-btn" data-sleep-range="30d">Aylıq</button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap compact">
+              <canvas id="sleepChart" aria-label="Yuxu müddəti qrafiki"></canvas>
+              <div id="sleepChartEmpty" class="chart-empty hidden">
+                <p>Yuxu qeydi mövcud deyil.</p>
+                <button type="button" class="btn btn-secondary btn-xs" id="emptyAddSleepBtn">Yuxu əlavə et</button>
+              </div>
+            </div>
+            <p class="card-footnote">Yuxu qeydləri şəxsi izləmə üçündür və tibbi diaqnoz xarakteri daşımır.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Yuxu Tarixçəsi</h3>
+            </div>
+            <div id="sleepLogsList" class="entries-list"></div>
+          </article>
+        </section>
+
+        <!-- ==================== BÖLMƏ 9: TƏQVİM & PLANLAMA ==================== -->
+        <section id="section-planner" class="app-section" aria-labelledby="plannerHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="plannerHeading" class="section-title">Təqvim &amp; Planlama</h1>
+              <p class="section-subtitle">Keçmiş günləri araşdır və gələcək günlər üçün məşq planları qur</p>
+            </div>
+            <button type="button" id="plannerAddPlanBtn" class="btn btn-primary btn-sm">+ Seçilmiş günə məşq planı</button>
+          </div>
+
+          <div class="two-col-grid planner-layout">
+            <article class="card">
+              <div class="card-header">
+                <button type="button" id="plannerPrevMonthBtn" class="btn-icon" aria-label="Əvvəlki ay">‹</button>
+                <h3 id="plannerMonthLabel"></h3>
+                <button type="button" id="plannerNextMonthBtn" class="btn-icon" aria-label="Növbəti ay">›</button>
+              </div>
+              <div class="calendar-weekdays">
+                <span>B.e</span><span>Ç.a</span><span>Ç</span><span>C.a</span><span>C</span><span>Ş</span><span>B</span>
+              </div>
+              <div id="plannerCalendarGrid" class="calendar-grid"></div>
+              <div class="calendar-legend">
+                <span><i class="dot dot-protein"></i>Qidalanma</span>
+                <span><i class="dot dot-workout"></i>Məşq</span>
+                <span><i class="dot dot-water"></i>Su</span>
+                <span><i class="dot dot-habits"></i>Vərdiş</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3 id="plannerSelectedDateTitle">Seçilmiş Günün Xülasəsi</h3>
+                <button type="button" id="plannerOpenDayBtn" class="btn btn-ghost btn-xs">Bu günə keç →</button>
+              </div>
+              <div id="plannerDaySummary" class="planner-day-details"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 10: ANALİTİKA & QRAFİKLƏR ==================== -->
+        <section id="section-analytics" class="app-section" aria-labelledby="analyticsHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="analyticsHeading" class="section-title">Analitika &amp; Data Vizualizasiya</h1>
+              <p class="section-subtitle">Real məlumatlar üzərində qurulan 14 interaktiv qrafik</p>
+            </div>
+            <div class="segmented-control analytics-range-bar" role="tablist" aria-label="Tarix filtri">
+              <button type="button" class="seg-btn" data-analytics-range="today">Bu gün</button>
+              <button type="button" class="seg-btn active" data-analytics-range="7d">7 gün</button>
+              <button type="button" class="seg-btn" data-analytics-range="30d">30 gün</button>
+              <button type="button" class="seg-btn" data-analytics-range="3m">3 ay</button>
+              <button type="button" class="seg-btn" data-analytics-range="6m">6 ay</button>
+              <button type="button" class="seg-btn" data-analytics-range="12m">12 ay</button>
+            </div>
+          </div>
+
+          <div class="analytics-charts-grid">
+            <article class="card chart-card">
+              <div class="card-header"><h3>1. Gündəlik Qəbul Edilən Kalori</h3><span class="badge">kcal</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartCalIntake"></canvas><div id="emptyCalIntake" class="chart-empty hidden"><p>Qida qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>2. Gündəlik Sərf Edilən Kalori (təxmini)</h3><span class="badge">kcal</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartCalBurned"></canvas><div id="emptyCalBurned" class="chart-empty hidden"><p>Aktivlik və ya məşq qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-activity">Aktivlik əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>3. Həftəlik Kalori Müqayisəsi</h3><span class="badge">Qəbul / Sərf</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartWeeklyCalCompare"></canvas><div id="emptyWeeklyCalCompare" class="chart-empty hidden"><p>Müqayisə üçün məlumat yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>4. Aylıq Kalori Statistikası</h3><span class="badge">Orta kcal</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartMonthlyCal"></canvas><div id="emptyMonthlyCal" class="chart-empty hidden"><p>Aylıq kalori məlumatı yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>5. Protein Qrafiki</h3><span class="badge">qram</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartProtein"></canvas><div id="emptyProtein" class="chart-empty hidden"><p>Protein qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>6. Karbohidrat Qrafiki</h3><span class="badge">qram</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartCarbs"></canvas><div id="emptyCarbs" class="chart-empty hidden"><p>Karbohidrat qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>7. Yağ Qrafiki</h3><span class="badge">qram</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartFat"></canvas><div id="emptyFat" class="chart-empty hidden"><p>Yağ qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-food">Qida əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>8. Günlük Su Qəbulu</h3><span class="badge">ml</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartWater"></canvas><div id="emptyWater" class="chart-empty hidden"><p>Su qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-water">+250 ml Su</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>9. Addım Sayı</h3><span class="badge">addım</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartSteps"></canvas><div id="emptySteps" class="chart-empty hidden"><p>Addım qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-activity">Aktivlik əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>10. Aktivlik Müddəti</h3><span class="badge">dəqiqə</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartActivityMins"></canvas><div id="emptyActivityMins" class="chart-empty hidden"><p>Aktivlik müddəti qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-activity">Aktivlik əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>11. Məşq Statistikası</h3><span class="badge">dəq / məşq</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartWorkouts"></canvas><div id="emptyWorkouts" class="chart-empty hidden"><p>Məşq qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-quick-action="add-workout">Məşq əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>12. Çəki Dəyişimi</h3><span class="badge">kg</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartWeight"></canvas><div id="emptyWeight" class="chart-empty hidden"><p>Çəki ölçməsi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-nav-target="body">Ölçmə əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>13. Yuxu Müddəti</h3><span class="badge">saat</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartSleep"></canvas><div id="emptySleep" class="chart-empty hidden"><p>Yuxu qeydi yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-nav-target="sleep">Yuxu əlavə et</button></div></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header"><h3>14. Vərdişlərin Tamamlanma Faizi</h3><span class="badge">%</span></div>
+              <div class="chart-canvas-wrap"><canvas id="chartHabits"></canvas><div id="emptyHabits" class="chart-empty hidden"><p>Tamamlanmış vərdiş yoxdur.</p><button type="button" class="btn btn-secondary btn-xs" data-nav-target="habits">Vərdişlərə keç</button></div></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 11: THEME STUDIO ==================== -->
+        <section id="section-themes" class="app-section" aria-labelledby="themesHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="themesHeading" class="section-title">Theme Studio</h1>
+              <p class="section-subtitle">Bütün interfeys, kartlar, cədvəllər və qrafiklər seçilmiş temaya dərhal uyğunlaşır</p>
+            </div>
+          </div>
+
+          <div id="themeStudioGrid" class="theme-studio-grid">
+            <button type="button" class="theme-preview-card" data-theme-select="light">
+              <div class="theme-swatch swatch-light">
+                <div class="sw-bar"></div>
+                <div class="sw-cards"><span></span><span></span></div>
+              </div>
+              <div class="theme-meta">
+                <strong>Light</strong>
+                <span>Ağ və təmiz açıq palitra</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-preview-card" data-theme-select="obsidian">
+              <div class="theme-swatch swatch-obsidian">
+                <div class="sw-bar"></div>
+                <div class="sw-cards"><span></span><span></span></div>
+              </div>
+              <div class="theme-meta">
+                <strong>Obsidian</strong>
+                <span>Premium dərin qara və platin</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-preview-card" data-theme-select="midnight">
+              <div class="theme-swatch swatch-midnight">
+                <div class="sw-bar"></div>
+                <div class="sw-cards"><span></span><span></span></div>
+              </div>
+              <div class="theme-meta">
+                <strong>Midnight</strong>
+                <span>Tünd göy və parlaq səma tonları</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-preview-card" data-theme-select="emerald">
+              <div class="theme-swatch swatch-emerald">
+                <div class="sw-bar"></div>
+                <div class="sw-cards"><span></span><span></span></div>
+              </div>
+              <div class="theme-meta">
+                <strong>Emerald</strong>
+                <span>Zümrüd yaşıl və təbii enerji</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-preview-card" data-theme-select="lavender">
+              <div class="theme-swatch swatch-lavender">
+                <div class="sw-bar"></div>
+                <div class="sw-cards"><span></span><span></span></div>
+              </div>
+              <div class="theme-meta">
+                <strong>Lavender</strong>
+                <span>Zərif bənövşəyi və axşam sakitliyi</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-preview-card" data-theme-select="rose">
+              <div class="theme-swatch swatch-rose">
+                <div class="sw-bar"></div>
+                <div class="sw-cards"><span></span><span></span></div>
+              </div>
+              <div class="theme-meta">
+                <strong>Rose</strong>
+                <span>Zərif çəhrayı və isti balans</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== BÖLMƏ 12: TƏNZİMLƏMƏLƏR ==================== -->
+        <section id="section-settings" class="app-section" aria-labelledby="settingsHeading">
+          <div class="section-top-bar">
+            <div>
+              <h1 id="settingsHeading" class="section-title">Tənzimləmələr &amp; Profil</h1>
+              <p class="section-subtitle">Şəxsi məlumatlar, hədəflər, ixrac, ehtiyat nüsxə və sistem seçimləri</p>
+            </div>
+            <button type="button" id="settingsLogoutBtn" class="btn btn-secondary btn-sm">Hesabdan çıxış</button>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Şəxsi Profil Formu -->
+            <article class="card">
+              <div class="card-header">
+                <h3>Şəxsi Profil &amp; Göstəricilər</h3>
+                <button type="button" id="recalcTargetsBtn" class="btn btn-ghost btn-xs">Təxmini hədəfləri yenidən hesabla</button>
+              </div>
+              <form id="settingsProfileForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setName">Ad</label>
+                    <input type="text" id="setName" required maxlength="40">
+                  </div>
+                  <div class="form-group">
+                    <label for="setAge">Yaş</label>
+                    <input type="number" id="setAge" min="10" max="110" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setHeight">Boy (cm)</label>
+                    <input type="number" id="setHeight" min="100" max="240" step="0.5" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setWeight">Cari çəki (kg)</label>
+                    <input type="number" id="setWeight" min="25" max="250" step="0.1" required>
+                  </div>
+                  <div class="form-group" id="setTargetWeightGroup">
+                    <label for="setTargetWeight">Hədəf çəki (kg)</label>
+                    <input type="number" id="setTargetWeight" min="25" max="250" step="0.1" placeholder="İstəyə bağlı">
+                  </div>
+                  <div class="form-group">
+                    <label for="setActivityLevel">Aktivlik səviyyəsi</label>
+                    <select id="setActivityLevel">
+                      <option value="sedentary">Az hərəkətli</option>
+                      <option value="light">Yüngül aktiv</option>
+                      <option value="moderate">Orta aktiv</option>
+                      <option value="active">Yüksək aktiv</option>
+                      <option value="very_active">Çox yüksək aktiv</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setExperience">Məşq təcrübəsi</label>
+                    <select id="setExperience">
+                      <option value="beginner">Başlanğıc</option>
+                      <option value="intermediate">Orta səviyyə</option>
+                      <option value="advanced">İrəli səviyyə</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setDietPref">Qidalanma üstünlüyü</label>
+                    <select id="setDietPref">
+                      <option value="balanced">Balanslı</option>
+                      <option value="high_protein">Yüksək proteinli</option>
+                      <option value="vegetarian">Vegetarian</option>
+                      <option value="vegan">Veqan</option>
+                      <option value="mediterranean">Aralıq dənizi</option>
+                      <option value="custom">Fərdi</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setGoal">Məşq məqsədi</label>
+                    <select id="setGoal">
+                      <option value="maintain">Formanı qorumaq</option>
+                      <option value="fitness">Ümumi dözümlülük</option>
+                      <option value="strength">Güc və əzələ</option>
+                      <option value="flexibility">Elastiklik</option>
+                      <option value="deficit" data-adult-only="true">Çəki azaltma</option>
+                      <option value="surplus">Sağlam çəki artımı</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setPin">Yeni PIN (boş buraxsan dəyişmir)</label>
+                    <input type="password" id="setPin" inputmode="numeric" minlength="4" maxlength="6" placeholder="4–6 rəqəm">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-sm">Profili yadda saxla</button>
+              </form>
+            </article>
+
+            <!-- Gündəlik Hədəflər -->
+            <article class="card">
+              <div class="card-header">
+                <h3>Gündəlik Hədəflər</h3>
+              </div>
+              <form id="settingsGoalsForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setCalGoal">Günlük kalori hədəfi (kcal)</label>
+                    <input type="number" id="setCalGoal" min="800" max="6000" step="50" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setProteinGoal">Protein hədəfi (g)</label>
+                    <input type="number" id="setProteinGoal" min="20" max="400" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setCarbsGoal">Karbohidrat hədəfi (g)</label>
+                    <input type="number" id="setCarbsGoal" min="20" max="800" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setFatGoal">Yağ hədəfi (g)</label>
+                    <input type="number" id="setFatGoal" min="15" max="250" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setWaterGoal">Su hədəfi (ml)</label>
+                    <input type="number" id="setWaterGoal" min="500" max="6000" step="100" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setStepGoal">Addım hədəfi</label>
+                    <input type="number" id="setStepGoal" min="1000" max="50000" step="500" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setSleepGoal">Yuxu hədəfi (saat)</label>
+                    <input type="number" id="setSleepGoal" min="4" max="14" step="0.5" required>
+                  </div>
+                </div>
+                <p id="settingsBmrInfo" class="card-footnote"></p>
+                <button type="submit" class="btn btn-primary mt-sm">Hədəfləri yadda saxla</button>
+              </form>
+            </article>
+
+            <!-- Görünüş, Animasiya & Bildirişlər -->
+            <article class="card">
+              <div class="card-header">
+                <h3>Görünüş, Animasiya &amp; Bildirişlər</h3>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav-target="themes">Theme Studio →</button>
+              </div>
+              <div class="form-group">
+                <label for="setThemeSelect">Aktiv tema</label>
+                <select id="setThemeSelect">
+                  <option value="light">Light</option>
+                  <option value="obsidian">Obsidian (Premium Qara)</option>
+                  <option value="midnight">Midnight</option>
+                  <option value="emerald">Emerald</option>
+                  <option value="lavender">Lavender</option>
+                  <option value="rose">Rose</option>
+                </select>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Animasiyalar</strong>
+                  <p class="mini-label">İnterfeys keçidləri və qrafik animasiyaları</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleAnimations" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Daxili bildirişlər</strong>
+                  <p class="mini-label">Su, vərdiş və məşq planı xatırlatmaları</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleNotifications" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="mt-sm">
+                <button type="button" class="btn btn-secondary btn-sm" data-nav-target="habits">Vərdişləri idarə et →</button>
+              </div>
+            </article>
+
+            <!-- İxrac & Data Backup -->
+            <article class="card">
+              <div class="card-header">
+                <h3>Hesabatlar, CSV İxrac &amp; JSON Backup</h3>
+              </div>
+              <p class="mini-label mb-sm">Ayrıca CSV faylı kimi yüklə:</p>
+              <div class="export-buttons-grid">
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="nutrition">Qidalanma CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="calories">Kalori CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="macros">Makrolar CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="water">Su CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="workouts">Məşqlər CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="activity">Aktivlik CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="body">Çəki CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="sleep">Yuxu CSV</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-export-csv="habits">Vərdişlər CSV</button>
+              </div>
+
+              <div class="backup-actions mt-md">
+                <button type="button" id="exportJsonBtn" class="btn btn-primary btn-sm">⬇ Tam JSON Backup</button>
+                <label for="importJsonInput" class="btn btn-secondary btn-sm file-btn">⬆ JSON Bərpa et</label>
+                <input type="file" id="importJsonInput" accept=".json,application/json" class="sr-only">
+              </div>
+            </article>
+
+            <!-- Demo, Sıfırlama & Haqqında -->
+            <article class="card">
+              <div class="card-header">
+                <h3>Məlumatların İdarə Edilməsi</h3>
+              </div>
+              <div class="stack-actions">
+                <button type="button" id="loadDemoDataBtn" class="btn btn-secondary btn-sm">✨ Demo məlumatlarını bərpa et</button>
+                <button type="button" id="resetAllDataBtn" class="btn btn-danger btn-sm">🗑 Bütün məlumatları sil</button>
+              </div>
+              <div class="about-box mt-md">
+                <h4>Fatimə Fitness v1.0</h4>
+                <p>Yalnız HTML5, CSS3 və Vanilla JavaScript ilə hazırlanmış şəxsi fitness, qidalanma və sağlamlıq platforması. Bütün məlumatlar yalnız sənin brauzerində (LocalStorage) saxlanılır.</p>
+                <p class="card-footnote">Qeyd: Tətbiqdəki hesablamalar təxminidir, tibbi diaqnoz və müalicə əvəzi deyil. Frontend PIN sistemi server səviyyəli şifrələməni əvəz etmir.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- MOBİL BOTTOM NAVİQASİYA -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobil alt naviqasiya">
+      <button type="button" class="bottom-nav-item active" data-section="dashboard">
+        <span class="bn-icon" aria-hidden="true">◈</span>
+        <span class="bn-label">İcmal</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-section="nutrition">
+        <span class="bn-icon" aria-hidden="true">🥗</span>
+        <span class="bn-label">Qidalanma</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-section="activity">
+        <span class="bn-icon" aria-hidden="true">👟</span>
+        <span class="bn-label">Aktivlik</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-section="workouts">
+        <span class="bn-icon" aria-hidden="true">🏋️</span>
+        <span class="bn-label">Məşqlər</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-section="settings">
+        <span class="bn-icon" aria-hidden="true">👤</span>
+        <span class="bn-label">Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL PƏNCƏRƏLƏR ==================== -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Bildirişlər Paneli -->
+  <aside id="notificationsModal" class="modal-sheet drawer-right hidden" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-header">
+      <h3 id="notifModalTitle">Bildirişlər</h3>
+      <div class="modal-header-actions">
+        <button type="button" id="markAllReadBtn" class="btn btn-ghost btn-xs">Hamısını oxu</button>
+        <button type="button" id="clearNotifsBtn" class="btn btn-ghost btn-xs">Təmizlə</button>
+        <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="card-footnote mb-sm">Daxili tətbiq bildirişləri — real qeydlərin əsasında yenilənir.</p>
+      <div id="notificationsList" class="entries-list"></div>
+    </div>
+  </aside>
+
+  <!-- Qida Əlavə / Redaktə Modalı -->
+  <div id="foodModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle">
+    <div class="modal-header">
+      <h3 id="foodModalTitle">Qida Əlavə Et</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="foodForm" novalidate>
+        <input type="hidden" id="foodEntryId">
+        <div class="form-group">
+          <label for="foodLibrarySelect">Qida kitabxanasından seç (istəyə bağlı)</label>
+          <select id="foodLibrarySelect">
+            <option value="">— Əl ilə daxil et və ya kitabxanadan seç —</option>
+          </select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="foodName">Məhsul adı</label>
+            <input type="text" id="foodName" required maxlength="80" placeholder="Məs: Yulaf sıyığı">
+          </div>
+          <div class="form-group">
+            <label for="foodMealType">Yemək kateqoriyası</label>
+            <select id="foodMealType" required>
+              <option value="breakfast">Səhər yeməyi</option>
+              <option value="lunch">Nahar</option>
+              <option value="dinner">Axşam yeməyi</option>
+              <option value="snack">Ara yeməklər</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="foodPortion">Porsiya miqdarı</label>
+            <input type="number" id="foodPortion" min="0.1" max="5000" step="0.1" value="100" required>
+          </div>
+          <div class="form-group">
+            <label for="foodUnit">Ölçü vahidi</label>
+            <select id="foodUnit">
+              <option value="g">qram (g)</option>
+              <option value="ml">ml</option>
+              <option value="ədəd">ədəd</option>
+              <option value="porsiya">porsiya</option>
+              <option value="stəkan">stəkan</option>
+              <option value="qaşıq">qaşıq</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="foodCalories">Kalori (kcal)</label>
+            <input type="number" id="foodCalories" min="0" max="10000" step="1" required>
+          </div>
+          <div class="form-group">
+            <label for="foodProtein">Protein (g)</label>
+            <input type="number" id="foodProtein" min="0" max="500" step="0.1" value="0" required>
+          </div>
+          <div class="form-group">
+            <label for="foodCarbs">Karbohidrat (g)</label>
+            <input type="number" id="foodCarbs" min="0" max="1000" step="0.1" value="0" required>
+          </div>
+          <div class="form-group">
+            <label for="foodFat">Yağ (g)</label>
+            <input type="number" id="foodFat" min="0" max="500" step="0.1" value="0" required>
+          </div>
+          <div class="form-group">
+            <label for="foodTime">Qəbul saatı</label>
+            <input type="time" id="foodTime" required>
+          </div>
+          <div class="form-group">
+            <label for="foodCategory">Qida qrupu</label>
+            <input type="text" id="foodCategory" maxlength="40" placeholder="Məs: Taxıl, Meyvə, Protein">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="foodNote">Əlavə qeyd</label>
+          <input type="text" id="foodNote" maxlength="140" placeholder="İstəyə bağlı qeyd">
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="foodIsFavorite">
+          <span>Sevimlilərə əlavə et</span>
+        </label>
+        <p id="foodApproxBadge" class="card-footnote hidden">Bu məhsulun qida dəyərləri təxmini məlumat bazasından götürülüb, istədiyin kimi redaktə edə bilərsən.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Qida Kitabxanası Modalı -->
+  <div id="libraryModal" class="modal-sheet large hidden" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+    <div class="modal-header">
+      <h3 id="libraryModalTitle">Qida Kitabxanası (100g dəyərləri)</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="libraryForm" class="sub-card-form" novalidate>
+        <input type="hidden" id="libItemId">
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="libName">Məhsul adı</label>
+            <input type="text" id="libName" required placeholder="Məs: Qatıq">
+          </div>
+          <div class="form-group">
+            <label for="libCategory">Kateqoriya</label>
+            <input type="text" id="libCategory" required placeholder="Süd məhsulu">
+          </div>
+          <div class="form-group">
+            <label for="libStdPortion">Standart porsiya (g)</label>
+            <input type="number" id="libStdPortion" min="1" max="2000" value="100" required>
+          </div>
+          <div class="form-group">
+            <label for="libCal100">Kalori / 100g</label>
+            <input type="number" id="libCal100" min="0" max="1000" step="1" required>
+          </div>
+          <div class="form-group">
+            <label for="libProt100">Protein / 100g</label>
+            <input type="number" id="libProt100" min="0" max="100" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label for="libCarb100">Karb / 100g</label>
+            <input type="number" id="libCarb100" min="0" max="100" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label for="libFat100">Yağ / 100g</label>
+            <input type="number" id="libFat100" min="0" max="100" step="0.1" required>
+          </div>
+        </div>
+        <div class="modal-footer left">
+          <button type="submit" class="btn btn-primary btn-sm">Kitabxanaya yadda saxla</button>
+          <button type="button" id="libResetFormBtn" class="btn btn-ghost btn-sm">Təmizlə</button>
+        </div>
+      </form>
+      <p class="card-footnote mt-sm mb-sm">Qeyd: Hazır məhsulların dəyərləri təxminidir; üzərində redaktə edərək dəqiqləşdirə bilərsən.</p>
+      <div id="libraryList" class="entries-list"></div>
+    </div>
+  </div>
+
+  <!-- Aktivlik Modalı -->
+  <div id="activityModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+    <div class="modal-header">
+      <h3 id="activityModalTitle">Aktivlik Əlavə Et</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="activityForm" novalidate>
+        <input type="hidden" id="activityEntryId">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="actType">Aktivlik növü</label>
+            <select id="actType" required>
+              <option value="Gəzinti">Gəzinti</option>
+              <option value="Qaçış">Qaçış</option>
+              <option value="Velosiped">Velosiped</option>
+              <option value="Üzgüçülük">Üzgüçülük</option>
+              <option value="Rəqs">Rəqs</option>
+              <option value="Gündəlik hərəkət">Gündəlik hərəkət</option>
+              <option value="Digər">Digər</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="actDate">Tarix</label>
+            <input type="date" id="actDate" required>
+          </div>
+          <div class="form-group">
+            <label for="actDuration">Müddət (dəqiqə)</label>
+            <input type="number" id="actDuration" min="1" max="1440" required>
+          </div>
+          <div class="form-group">
+            <label for="actDistance">Məsafə (km)</label>
+            <input type="number" id="actDistance" min="0" max="300" step="0.1" value="0">
+          </div>
+          <div class="form-group">
+            <label for="actSteps">Addım sayı</label>
+            <input type="number" id="actSteps" min="0" max="100000" value="0">
+          </div>
+          <div class="form-group">
+            <label for="actCalories">Təxmini kalori (kcal)</label>
+            <input type="number" id="actCalories" min="0" max="5000" value="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="actNote">Qeyd</label>
+          <input type="text" id="actNote" maxlength="140" placeholder="İstəyə bağlı qeyd">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Məşq Modalı -->
+  <div id="workoutModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="workoutModalTitle">
+    <div class="modal-header">
+      <h3 id="workoutModalTitle">Məşq Əlavə Et</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="workoutForm" novalidate>
+        <input type="hidden" id="workoutEntryId">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="wkName">Məşqin adı</label>
+            <input type="text" id="wkName" required maxlength="80" placeholder="Məs: Full Body Pilates">
+          </div>
+          <div class="form-group">
+            <label for="wkCategory">Kateqoriya</label>
+            <select id="wkCategory" required>
+              <option value="Strength Training">Strength Training</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Full Body">Full Body</option>
+              <option value="Upper Body">Upper Body</option>
+              <option value="Lower Body">Lower Body</option>
+              <option value="Abs">Abs</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Pilates">Pilates</option>
+              <option value="Stretching">Stretching</option>
+              <option value="Home Workout">Home Workout</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wkDuration">Müddət (dəqiqə)</label>
+            <input type="number" id="wkDuration" min="1" max="600" required>
+          </div>
+          <div class="form-group">
+            <label for="wkDate">Tarix</label>
+            <input type="date" id="wkDate" required>
+          </div>
+          <div class="form-group">
+            <label for="wkSets">Set sayı</label>
+            <input type="number" id="wkSets" min="0" max="100" value="0">
+          </div>
+          <div class="form-group">
+            <label for="wkReps">Təkrar sayı</label>
+            <input type="number" id="wkReps" min="0" max="1000" value="0">
+          </div>
+          <div class="form-group">
+            <label for="wkWeight">İstifadə edilən çəki (kg)</label>
+            <input type="number" id="wkWeight" min="0" max="500" step="0.5" value="0">
+          </div>
+          <div class="form-group">
+            <label for="wkCalories">Təxmini kalori (kcal)</label>
+            <input type="number" id="wkCalories" min="0" max="5000" value="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="wkNote">Qeyd</label>
+          <input type="text" id="wkNote" maxlength="140" placeholder="İstəyə bağlı qeyd">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Məşq Planı Modalı -->
+  <div id="planModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <div class="modal-header">
+      <h3 id="planModalTitle">Məşq Planı Yarat</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="planForm" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="planTitle">Plan adı</label>
+            <input type="text" id="planTitle" required maxlength="80" placeholder="Məs: Səhər Yoga">
+          </div>
+          <div class="form-group">
+            <label for="planCategory">Kateqoriya</label>
+            <select id="planCategory">
+              <option value="Strength Training">Strength Training</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Full Body">Full Body</option>
+              <option value="Upper Body">Upper Body</option>
+              <option value="Lower Body">Lower Body</option>
+              <option value="Abs">Abs</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Pilates">Pilates</option>
+              <option value="Stretching">Stretching</option>
+              <option value="Home Workout">Home Workout</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="planDate">Plan tarixi</label>
+            <input type="date" id="planDate" required>
+          </div>
+          <div class="form-group">
+            <label for="planDuration">Planlaşdırılan müddət (dəq)</label>
+            <input type="number" id="planDuration" min="5" max="300" value="30" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="planNote">Qeyd</label>
+          <input type="text" id="planNote" maxlength="140" placeholder="İstəyə bağlı qeyd">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Planı əlavə et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Çəki & Bədən Ölçməsi Modalı -->
+  <div id="bodyModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="bodyModalTitle">
+    <div class="modal-header">
+      <h3 id="bodyModalTitle">Yeni Bədən Ölçməsi</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="bodyForm" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="bodyDateInput">Tarix</label>
+            <input type="date" id="bodyDateInput" required>
+          </div>
+          <div class="form-group">
+            <label for="bodyWeightInput">Çəki (kg)</label>
+            <input type="number" id="bodyWeightInput" min="25" max="250" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label for="bodyWaistInput">Bel ölçüsü (cm)</label>
+            <input type="number" id="bodyWaistInput" min="30" max="200" step="0.5" placeholder="İstəyə bağlı">
+          </div>
+          <div class="form-group">
+            <label for="bodyBellyInput">Qarın ölçüsü (cm)</label>
+            <input type="number" id="bodyBellyInput" min="30" max="200" step="0.5" placeholder="İstəyə bağlı">
+          </div>
+          <div class="form-group">
+            <label for="bodyThighInput">Bud ölçüsü (cm)</label>
+            <input type="number" id="bodyThighInput" min="20" max="150" step="0.5" placeholder="İstəyə bağlı">
+          </div>
+          <div class="form-group">
+            <label for="bodyArmInput">Qol ölçüsü (cm)</label>
+            <input type="number" id="bodyArmInput" min="15" max="100" step="0.5" placeholder="İstəyə bağlı">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Ölçməni yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yeni Vərdiş Modalı -->
+  <div id="habitModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+    <div class="modal-header">
+      <h3 id="habitModalTitle">Yeni Vərdiş Əlavə Et</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="habitForm" novalidate>
+        <div class="form-group">
+          <label for="habitNameInput">Vərdişin adı</label>
+          <input type="text" id="habitNameInput" required maxlength="60" placeholder="Məs: 15 dəqiqə dartınma">
+        </div>
+        <div class="form-group">
+          <label for="habitIconInput">İkon</label>
+          <select id="habitIconInput">
+            <option value="✦">✦ Ümumi</option>
+            <option value="💧">💧 Su</option>
+            <option value="🏋️">🏋️ Məşq</option>
+            <option value="🚶">🚶 Gəzinti</option>
+            <option value="🥗">🥗 Qidalanma</option>
+            <option value="🌙">🌙 Yuxu</option>
+            <option value="🧘">🧘 Dartınma / Yoga</option>
+            <option value="📖">📖 Rutin</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Əlavə et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yuxu Qeydi Modalı -->
+  <div id="sleepModal" class="modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sleepModalTitle">
+    <div class="modal-header">
+      <h3 id="sleepModalTitle">Yuxu Qeydi</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="sleepForm" novalidate>
+        <input type="hidden" id="sleepEntryId">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="sleepDateInput">Tarix</label>
+            <input type="date" id="sleepDateInput" required>
+          </div>
+          <div class="form-group">
+            <label for="sleepQualityInput">Yuxu keyfiyyəti</label>
+            <select id="sleepQualityInput" required>
+              <option value="Əla">Əla</option>
+              <option value="Yaxşı" selected>Yaxşı</option>
+              <option value="Orta">Orta</option>
+              <option value="Zəif">Zəif</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sleepBedtimeInput">Yatma saatı</label>
+            <input type="time" id="sleepBedtimeInput" value="23:00" required>
+          </div>
+          <div class="form-group">
+            <label for="sleepWaketimeInput">Oyanma saatı</label>
+            <input type="time" id="sleepWaketimeInput" value="07:00" required>
+          </div>
+        </div>
+        <div class="info-callout">
+          Hesablanmış yuxu müddəti: <strong id="sleepCalcPreview">8 saat 0 dəq</strong>
+        </div>
+        <div class="form-group">
+          <label for="sleepNoteInput">Əlavə qeyd</label>
+          <input type="text" id="sleepNoteInput" maxlength="140" placeholder="İstəyə bağlı qeyd">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Təsdiq Modalı -->
+  <div id="confirmModal" class="modal-sheet small hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-header">
+      <h3 id="confirmModalTitle">Təsdiq tələb olunur</h3>
+      <button type="button" class="btn-icon modal-close-btn" aria-label="Bağla">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmModalMessage"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close-btn">Ləğv et</button>
+        <button type="button" id="confirmModalOkBtn" class="btn btn-danger">Təsdiq et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas Tooltip -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="tooltip"></div>
+</body>
+</html>
